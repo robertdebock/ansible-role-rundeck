@@ -7,6 +7,24 @@
   run_once: true
   delegate_to: localhost
 
+- name: Create the rundeck group
+  ansible.builtin.group:
+    name: "{{ rundeck_owner }}"
+    system: true
+  when:
+    - rundeck_owner != "root"
+
+- name: Create the rundeck user
+  ansible.builtin.user:
+    name: "{{ rundeck_owner }}"
+    group: "{{ rundeck_owner }}"
+    home: "{{ rundeck_rdeckbase }}"
+    create_home: false
+    shell: /sbin/nologin
+    system: true
+  when:
+    - rundeck_owner != "root"
+
 - name: Create rundeck directories
   ansible.builtin.file:
     path: "{{ item }}"
@@ -46,7 +64,6 @@
         start_command: /usr/bin/java -Xmx{{ rundeck_xmx }}m -jar rundeck-{{ rundeck_version }}-{{ rundeck_release_date }}.war
         working_directory: "{{ rundeck_rdeckbase }}"
         user_name: "{{ rundeck_owner }}"
-        group_name: "{{ rundeck_owner }}"
 
 - name: Configure rundeck properties
   ansible.builtin.lineinfile:

@@ -1,8 +1,8 @@
 ---
 # defaults file for rundeck
 
-# Owner of the installation
-rundeck_owner: rundeck
+# The user (and group of the same name) that owns and runs rundeck. A user other than root is created when needed.
+rundeck_owner: root
 
 # Rundeck version to install
 rundeck_version: "6.3.0"

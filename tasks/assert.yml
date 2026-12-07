@@ -1,5 +1,13 @@
 ---
 
+- name: assert | Test rundeck_owner
+  ansible.builtin.assert:
+    that:
+      - rundeck_owner is defined
+      - rundeck_owner is string
+      - rundeck_owner | length > 0
+    quiet: true
+
 - name: assert | Test rundeck_version
   ansible.builtin.assert:
     that:

@@ -28,3 +28,14 @@
           until:
             - rundeck_connect is succeeded
           retries: 3
+
+    - name: Check the owner of the installation
+      ansible.builtin.stat:
+        path: /opt/rundeck/server
+      register: rundeck_verify_server
+
+    - name: Test if the installation is owned by the rundeck user
+      ansible.builtin.assert:
+        that:
+          - rundeck_verify_server.stat.pw_name == "rundeck"
+        quiet: true
