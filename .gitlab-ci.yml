@@ -23,6 +23,8 @@ molecule:
   parallel:
     matrix:
       - image: "enterpriselinux"
+        tag: "10"
+      - image: "enterpriselinux"
         tag: "9"
       - image: "debian"
         tag: "13"

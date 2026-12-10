@@ -32,11 +32,12 @@ The machine needs to be prepared. In CI this is done using [`molecule/default/pr
   gather_facts: false
 
   vars:
-    # Rundeck needs Java 11 or 17, Java 11 is not packaged by current distributions. Fedora only has Java 25.
+    # Rundeck needs Java 17 or newer (up to 25). Fedora only has Java 25, EL 10 has no Java 17.
     _java_version:
       default: 17
       Fedora: 25
       Debian-13: 21
+      Rocky-10: 21
     java_version: "{{ _java_version[ansible_facts['distribution'] ~ '-' ~ ansible_facts['distribution_major_version']] | default(_java_version[ansible_facts['distribution']] | default(_java_version['default'])) }}"
 
   roles:
@@ -169,7 +170,7 @@ This role has been tested on these [container images](https://hub.docker.com/u/r
 
 |container|tags|
 |---------|----|
-|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|9|
+|[EL](https://hub.docker.com/r/robertdebock/enterpriselinux)|all|
 |[Debian](https://hub.docker.com/r/robertdebock/debian)|all|
 |[Fedora](https://hub.docker.com/r/robertdebock/fedora)|all|
 |[Ubuntu](https://hub.docker.com/r/robertdebock/ubuntu)|all|
